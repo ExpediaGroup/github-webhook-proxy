@@ -11,18 +11,18 @@
     "test": "bun test"
   },
   "dependencies": {
-    "axios": "1.20.0",
+    "axios": "1.21.1",
     "lodash.mapkeys": "4.6.0",
     "micromatch": "4.0.8",
-    "zod": "4.6.5"
+    "zod": "4.6.7"
   },
   "devDependencies": {
-    "@octokit/webhooks": "14.2.0",
-    "@types/aws-lambda": "8.10.163",
-    "@types/bun": "1.4.2",
+    "@octokit/webhooks": "14.3.0",
+    "@types/aws-lambda": "8.10.164",
+    "@types/bun": "1.4.5",
     "@types/lodash.mapkeys": "4.6.9",
     "@types/micromatch": "4.0.10",
-    "prettier": "3.9.9",
+    "prettier": "3.10.1",
     "typescript": "7.0.2"
   }
 }
