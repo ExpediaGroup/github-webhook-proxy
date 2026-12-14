@@ -19,6 +19,7 @@ resource "aws_lambda_function" "proxy" {
     variables = {
       ENTERPRISE_SLUG                = var.enterprise_slug
       ENTERPRISE_MANAGED_USER_SUFFIX = var.enterprise_managed_user_suffix
+      ENTERPRISE_ACCOUNT_LOGINS      = join(",", var.enterprise_account_logins)
     }
   }
 

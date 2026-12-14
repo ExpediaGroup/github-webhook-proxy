@@ -43,9 +43,10 @@ module "github-webhook-proxy" {
   vpc_id     = data.aws_vpc.vpc.id
   subnet_ids = data.aws_subnets.subnets.ids
 
-  lambda_bucket_name = local.lambda_bucket_name
-  lambda_layer_arn   = aws_lambda_layer_version.proxy_layer.arn
-  enterprise_slug    = 'my_enterprise'
+  lambda_bucket_name        = local.lambda_bucket_name
+  lambda_layer_arn          = aws_lambda_layer_version.proxy_layer.arn
+  enterprise_slug           = 'my_enterprise'
+  enterprise_account_logins = ['my_org']
 
   custom_tags = {
     "Application" = "github-webhook-proxy"
@@ -119,9 +120,12 @@ the `endpointId` to make it a valid URL.
 
 The Lambda then performs the following validations:
 
-- The request must have an enterprise slug which matches the `enterprise_slug` environment variable, OR the request must
-  come from a personal repository where the username ends in the enterprise managed user suffix (if provided).
-  The user suffix is passed via the `enterprise_managed_user_suffix` Terraform variable.
+- The request must satisfy at least one of: its enterprise slug matches the `enterprise_slug` environment variable; it
+  comes from a personal repository where the username ends in the enterprise managed user suffix, passed via the
+  `enterprise_managed_user_suffix` Terraform variable (if provided); or it is an installation lifecycle event
+  (`installation`, `installation_repositories`) whose installation account login is listed in the
+  `enterprise_account_logins` Terraform variable. Installation lifecycle payloads carry no enterprise object and are
+  sent by the app that changed the installation, so the first two checks can never match them.
 - The request host must have an approved destination URL host, which is the decoded `endpointId` specified in the request
   URL. The list of allowed destination hosts is read from `allowed-destination-hosts.json` in the Lambda layer.
 

@@ -40,6 +40,12 @@ variable "enterprise_slug" {
   type        = string
 }
 
+variable "enterprise_account_logins" {
+  description = "Account logins whose installation and installation_repositories events are accepted. Those payloads carry no enterprise object and are sent by the app that changed the installation, so neither the enterprise slug nor the managed user suffix can match them."
+  type        = list(string)
+  default     = []
+}
+
 variable "lambda_bucket_name" {
   description = "S3 bucket with lambda and layer archives"
   type        = string

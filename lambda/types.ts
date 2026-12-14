@@ -6,4 +6,12 @@ export type EnterprisePayload = {
 export type PingEvent = components["schemas"]["webhook-ping"];
 export type PushEvent = components["schemas"]["webhook-push"];
 
-export type EnterpriseProxyEvent = (PushEvent | PingEvent) & EnterprisePayload;
+export type InstallationPayload = {
+  installation?: {
+    account?: { login?: string } | null;
+  } | null;
+};
+
+export type EnterpriseProxyEvent = (PushEvent | PingEvent) &
+  EnterprisePayload &
+  InstallationPayload;

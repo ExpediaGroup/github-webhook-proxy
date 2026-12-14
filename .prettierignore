@@ -1,3 +1,5 @@
 build/
 node_modules/
 USAGE.md
+# Written by release-please with its own template, so it never matches prettier's output.
+CHANGELOG.md
