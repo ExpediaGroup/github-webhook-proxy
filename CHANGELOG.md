@@ -1,5 +1,12 @@
 # Changelog
 
+## [2.4.6](https://github.com/ExpediaGroup/github-webhook-proxy/compare/v2.4.5...v2.4.6) (2026-12-14)
+
+
+### Bug Fixes
+
+* **lambda:** accept installation events from configured accounts ([#298](https://github.com/ExpediaGroup/github-webhook-proxy/issues/298)) ([849f491](https://github.com/ExpediaGroup/github-webhook-proxy/commit/849f49118a058ee62bd1bc5b008c203c25514173))
+
 ## [2.4.5](https://github.com/ExpediaGroup/github-webhook-proxy/compare/v2.4.4...v2.4.5) (2026-12-02)
 
 
