@@ -20,6 +20,7 @@ import { APIGatewayProxyWithLambdaAuthorizerEvent } from "aws-lambda";
 import { VALID_PING_EVENT } from "../fixtures/valid-ping-payload";
 import { VALID_PUSH_PAYLOAD } from "../fixtures/valid-push-payload";
 import { VALID_PUSH_PAYLOAD_USER_REPO } from "../fixtures/valid-push-payload-user-repo";
+import { VALID_INSTALLATION_REPOSITORIES_PAYLOAD } from "../fixtures/valid-installation-repositories-payload";
 import { afterEach, beforeEach, describe, expect, it, mock } from "bun:test";
 
 const urlencodedPayload = readFileSync(
@@ -90,6 +91,7 @@ describe("proxy", () => {
   beforeEach(() => {
     process.env.ENTERPRISE_SLUG = "some_enterprise";
     process.env.ENTERPRISE_MANAGED_USER_SUFFIX = "";
+    process.env.ENTERPRISE_ACCOUNT_LOGINS = "";
   });
 
   afterEach(() => {
@@ -168,6 +170,53 @@ describe("proxy", () => {
     const event: APIGatewayProxyWithLambdaAuthorizerEvent<any> = {
       ...baseEvent,
       body: JSON.stringify(payload),
+      pathParameters: {
+        endpointId,
+      },
+    };
+    const result = await handler(event);
+    expect(result).toEqual({ statusCode: 403, body: "Access denied" });
+    expect(axiosPostMock).not.toHaveBeenCalled();
+  });
+
+  it("should forward an installation event from a configured installation account", async () => {
+    process.env.ENTERPRISE_ACCOUNT_LOGINS = "SomeOtherOrg,ExampleOrg";
+    const destinationUrl = "https://approved.host/github-webhook/";
+    const endpointId = encodeURIComponent(destinationUrl);
+    const event: APIGatewayProxyWithLambdaAuthorizerEvent<any> = {
+      ...baseEvent,
+      body: JSON.stringify(VALID_INSTALLATION_REPOSITORIES_PAYLOAD),
+      pathParameters: {
+        endpointId,
+      },
+    };
+    const result = await handler(event);
+    expect(result).toEqual(expectedResponseObject);
+    expect(axiosPostMock).toHaveBeenCalled();
+  });
+
+  it("should not forward an installation event from an account which is not configured", async () => {
+    process.env.ENTERPRISE_ACCOUNT_LOGINS = "SomeOtherOrg";
+    const destinationUrl = "https://approved.host/github-webhook/";
+    const endpointId = encodeURIComponent(destinationUrl);
+    const event: APIGatewayProxyWithLambdaAuthorizerEvent<any> = {
+      ...baseEvent,
+      body: JSON.stringify(VALID_INSTALLATION_REPOSITORIES_PAYLOAD),
+      pathParameters: {
+        endpointId,
+      },
+    };
+    const result = await handler(event);
+    expect(result).toEqual({ statusCode: 403, body: "Access denied" });
+    expect(axiosPostMock).not.toHaveBeenCalled();
+  });
+
+  it("should not forward an installation event when no installation account is configured", async () => {
+    const destinationUrl = "https://approved.host/github-webhook/";
+    const endpointId = encodeURIComponent(destinationUrl);
+    const event: APIGatewayProxyWithLambdaAuthorizerEvent<any> = {
+      ...baseEvent,
+      body: JSON.stringify(VALID_INSTALLATION_REPOSITORIES_PAYLOAD),
       pathParameters: {
         endpointId,
       },

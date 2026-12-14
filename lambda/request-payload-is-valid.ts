@@ -14,10 +14,11 @@ limitations under the License.
 import { EnterpriseProxyEvent } from "./types";
 
 export function requestPayloadIsValid(payload?: EnterpriseProxyEvent) {
-  const { sender, enterprise } = payload ?? {};
+  const { sender, enterprise, installation } = payload ?? {};
   return (
     requestCameFromValidEnterprise(enterprise) ||
-    senderLoginEndsWithUserSuffix(sender?.login)
+    senderLoginEndsWithUserSuffix(sender?.login) ||
+    installationAccountIsConfigured(installation?.account?.login)
   );
 }
 
@@ -45,4 +46,24 @@ function senderLoginEndsWithUserSuffix(senderLogin?: string) {
     );
   }
   return senderLoginEndsWithUserSuffix;
+}
+
+// installation and installation_repositories payloads carry no enterprise object and are
+// sent by the app that changed the installation, so neither check above can match them.
+// They name the installation's account instead, which is what this compares.
+function installationAccountIsConfigured(accountLogin?: string) {
+  const configuredAccountLogins = (process.env.ENTERPRISE_ACCOUNT_LOGINS ?? "")
+    .split(",")
+    .map((login) => login.trim())
+    .filter(Boolean);
+  const installationAccountIsConfigured =
+    configuredAccountLogins.length > 0 &&
+    accountLogin !== undefined &&
+    configuredAccountLogins.includes(accountLogin);
+  if (!installationAccountIsConfigured) {
+    console.error(
+      `Installation account ${accountLogin} is not listed in ENTERPRISE_ACCOUNT_LOGINS environment variable ${process.env.ENTERPRISE_ACCOUNT_LOGINS}`,
+    );
+  }
+  return installationAccountIsConfigured;
 }
