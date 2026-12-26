@@ -1,12 +1,5 @@
 # Changelog
 
-## [2.4.7](https://github.com/ExpediaGroup/github-webhook-proxy/compare/v2.4.6...v2.4.7) (2026-12-26)
-
-
-### Documentation
-
-* **repo:** keep contributions organization-neutral ([#301](https://github.com/ExpediaGroup/github-webhook-proxy/issues/301)) ([275f6c6](https://github.com/ExpediaGroup/github-webhook-proxy/commit/275f6c6b3179051fe9765fd6d7b0594bcc818eb0))
-
 ## [2.4.6](https://github.com/ExpediaGroup/github-webhook-proxy/compare/v2.4.5...v2.4.6) (2026-12-14)
 
 
