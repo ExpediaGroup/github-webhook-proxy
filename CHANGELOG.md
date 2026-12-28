@@ -1,5 +1,12 @@
 # Changelog
 
+## [2.4.7](https://github.com/ExpediaGroup/github-webhook-proxy/compare/v2.4.6...v2.4.7) (2026-12-28)
+
+
+### Bug Fixes
+
+* **github-ip-ranges:** remove personal access token ([9803110](https://github.com/ExpediaGroup/github-webhook-proxy/commit/980311055ed18ac1b359fb601dcd85c3a5c0d6f2))
+
 ## [2.4.6](https://github.com/ExpediaGroup/github-webhook-proxy/compare/v2.4.5...v2.4.6) (2026-12-14)
 
 
